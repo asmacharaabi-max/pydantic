@@ -1,0 +1,226 @@
+Academic Editor: Mihaly Mezei
+Received: 14 May 2025
+Revised: 30 May 2025
+Accepted: 3 June 2025
+Published: 6 June 2025
+Citation: Pan, Y.; Zhong, K.; Xie, Y.;
+Pan, M.; Guan, W.; Li, L.; Liu, C.; Man,
+X.; Zhang, Z.; Li, M. A Review of
+Hybrid Vehicles Classification and
+Their Energy Management Strategies:
+An Exploration of the Advantages of
+Genetic Algorithms. Algorithms 2025,
+18, 354. https://doi.org/10.3390/
+a18060354
+Copyright: © 2025 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+conditions of the Creative Commons
+Attribution (CC BY) license
+(https://creativecommons.org/
+licenses/by/4.0/).
+algorithms 
+Review
+A Review of Hybrid Vehicles Classification and Their Energy
+Management Strategies: An Exploration of the Advantages of
+Genetic Algorithms
+Yuede Pan 1, Kaifeng Zhong 1
+ , Yubao Xie 1, Mingzhang Pan 1, Wei Guan 1, Li Li 1, Changye Liu 2,*, Xingjia Man 2,
+Zhiqing Zhang 3 and Mantian Li 1
+1 College of Mechanical Engineering, Guangxi University, Nanning 530004, China;
+2311394018@st.gxu.edu.cn (Y.P .); luoyo4498@163.com (K.Z.); 2411394031@st.gxu.edu.cn (Y.X.);
+pmz@gxu.edu.cn (M.P .); guanwei@gxu.edu.cn (W.G.); lililxs@163.com (L.L.); 790162683@qq.com (M.L.)
+2 SAIC-GM-Wuling Automobile Corporation, Liuzhou 545007, China; xingjia.man@sgmw.com.cn
+3 School of Mechanical and Automotive Engineering, Guangxi University of Science and Technology,
+Liuzhou 545006, China; zhangzhiqing@163.com
+* Correspondence: changye.liu@sgmw.com.cn
+Abstract: This paper presents a comprehensive analysis of hybrid electric vehicle (HEV)
+classification and energy management strategies (EMS), with a particular emphasis on the
+application and potential of genetic algorithms (GAs) in optimizing energy management
+strategies for hybrid electric vehicles. Initially, the paper categorizes hybrid electric vehi-
+cles based on mixing rates and power source configurations, elucidating the operational
+principles and the range of applicability for different hybrid electric vehicle types. Follow-
+ing this, the two primary categories of energy management strategies—rule-based and
+optimization-based—are introduced, emphasizing their significance in enhancing energy
+efficiency and performance, while also acknowledging their inherent limitations. Further-
+more, the advantages of utilizing genetic algorithms in optimizing energy management
+systems for hybrid vehicles are underscored. As a global optimization technique, genetic
+algorithms are capable of effectively addressing complex multi-objective problems by cir-
+cumventing local optima and identifying the global optimal solution. The adaptability
+and versatility of genetic algorithms allow them to conduct real-time optimization across
+diverse driving conditions. Genetic algorithms play a pivotal role in hybrid vehicle energy
+management and exhibit a promising future. When combined with other optimization
+techniques, genetic algorithms can augment the optimization potential for tackling complex
+tasks. Nonetheless, the advancement of this technique is confronted with challenges such
+as cost, battery longevity, and charging infrastructure, which significantly influence its
+widespread adoption and application.
+Keywords: hybrid electric vehicles; hybrid vehicles classification; energy management
+strategies; genetic algorithms
+1. 
+With the rapid global development of science and technology, the total global con-
+sumption of fossil energy has continued to rise, a trend that has not only exacerbated the
+energy crisis but also triggered a series of serious environmental problems. Among them,
+the transportation sector, as one of the major consumers of fossil energy, has a particularly
+significant impact. According to the U.S. Energy Information Administration in 2014, the
+Algorithms 2025, 18, 354 https://doi.org/10.3390/a18060354
+Algorithms 2025, 18, 354 2 of 40
+transportation sector accounted for 55% of total global energy consumption. The automo-
+tive industry, as a core component of the transportation sector, plays a crucial role in the
+world’s economic growth. However, as most vehicles rely on internal combustion engines
+(ICEs) for their operation, ICEs emit a variety of harmful gases such as CO2, NO2, NO, and
+CO during fuel combustion [1]. According to studies, the transportation sector contributes
+25–30% of global greenhouse gas emissions, leading to environmental degradation, such
+as the greenhouse effect, and negative impacts on human health [ 2]. 
+recent energy usage within industries. Considering energy saving and environmental
+protection, society has put forward the demand for clean, efficient, and sustainable vehicles
+in urban traffic. Renewable energy-powered electric vehicles have a significant role to play
+in improving air quality and protecting the health of the population, as their emissions
+are only natural by-products rather than exhaust gases [3]. However, their limited range,
+inadequate charging infrastructure, and long charging time highlight their shortcomings [4].
+In order to further improve driving performance and experience, effective solutions should
+be actively sought to complement the efforts to build a more efficient, convenient, and
+environmentally friendly transportation system.
+A hybrid electric vehicle (HEV) utilizes two or more power sources [6]. By merging the
+benefits of traditional ICEs with electric motors, HEVs effectively address the shortcomings
+of both ICE vehicles and electric vehicles (EVs) by integrating the engine and electric motor
+in their design [7]. Through a sophisticated energy management system, it coordinates
+the energy distribution between the engine and the battery/electrical unit to ensure that
+the engine operates in a highly efficient, low-energy-consumption operating range, while
+utilizing the regenerative braking function of the electric motor to maximize energy recov-
+ery. This significantly alleviates the technical challenges of limited battery energy storage
+and low range faced by pure EVs. In urban traffic, HEVs minimize frequent starts and
+stops through their unique operating mechanism, reducing idle time and demonstrating
+superior fuel economy and environmental performance compared to traditional internal
+combustion engine vehicles. In addition, HEVs are designed with a variety of structures
+that can be achieved by fine-tuning the conventional vehicle’s structure, thereby reducing
+the complexity and difficulty of design. Compared to conventional vehicles, HEVs signifi-
+cantly reduce the weight and cost of key components such as the engine through rational
+structural configurations while ensuring no loss in driving performance and service life.
+Algorithms 2025, 18, 354 3 of 40
+This design not only retains the advantages of traditional vehicles, but also integrates the
+energy-saving characteristics of pure EVs, realizing the perfect integration of the advan-
+tages of the two models. HEVs present a new solution for the sustainable development of
+the automotive industry by significantly improving energy-saving and emission reduction
+performance. This is achieved through optimization, complementing, coordination, and
+cooperation between different energy sources. By integrating these diverse power sources
+effectively, HEVs not only ensure enhanced vehicle dynamics, but also maintain high stan-
+dards of safety and comfort. Ultimately, the holistic approach of managing multiple energy
+sources in HEVs addresses the overarching goals of sustainability in the automotive sector.
+Various types of HEVs exist, and regardless of their specific type, they all constitute
+highly complex nonlinear systems [ 8]. These systems necessitate particularly rigorous
+control strategies due to their inherent complexity. Consequently, Energy Management
+Strategies (EMS) have emerged as a pivotal research area within the field of HEVs. Re-
+searchers have focused extensively on developing and optimizing EMS to ensure efficient
+energy utilization and to enhance the overall performance of HEVs. Investigating the effects
+of energy price fluctuations on optimal control strategies and designing optimal control
+strategies that can cope with such uncertainties are crucial for improving the reliability,
+control, economy, and emission performance of HEVs. In large cities, electricity and oil
+prices fluctuate significantly, and peak and valley prices vary greatly, making it difficult to
+achieve optimal control with fixed-price EMS. As a result, the control methodology of EMS
+is in urgent need of innovation and optimization [9]. EMSs are generally categorized into
+two types: rule-based and optimization-based strategies [10]. The former strategy, which
+is a real-time control approach used in production vehicles, demands substantial time
+and effort for design and calibration [11–13]. Despite its practical application, it operates
+heuristically and often falls short of ensuring optimal performance [14]. In contrast, the
+latter  achieve optimization by minimizing an infinite- or finite-horizon function
+of the fuel or battery state-of-charge (SOC) over time. The commonly used optimization
+ include dynamic programming (DP) [15,16], equivalent consumption minimiza-
+tion strategy (ECMS) [17–20], Pontryagin’s minimum principle (PMP) [21,22], and receding
+horizon optimization [23,24]. Recently, reinforcement learning and neural networks have
+gained popularity for optimizing control strategies in diverse driving scenarios [ 25–30].
+For hybrid power systems, key performance factors include system efficiency, economic
+indicators, and protection measures [31]. The control performance is primarily indicated
+by the dynamic response and steady-state characteristics [ 32]. Additionally, protective
+measures are essential to ensure the system’s stable operation and extended service life.
+These measures primarily aim to reduce current fluctuations and control the depth of
+charging and discharging [33,34]. Therefore, when formulating EMSs for HEVs, we should
+not limit ourselves to only optimizing the energy consumption of the system, but should
+comprehensively consider the impacts of the above aspects. By selecting the optimal HPS
+method and formulating the corresponding control strategy, we are expected to further
+improve the overall performance of HEVs and promote their widespread popularity in
+practical applications.
+Since the 1960s and 1970s, artificial intelligence technology and biological evolution
+mechanisms have been incorporated into optimization  [35,36]. This development
+has led to the creation of modern optimization techniques that differ significantly from
+traditional ones [32]. Genetic Algorithms (GAs) in the field of evolutionary computation
+have attained substantial recognition as a premier optimization technique, attributed to
+their remarkable global search capabilities and comparatively low algorithmic complexity.
+Utilizing the foundational principles of natural selection and genetics, GAs enable swift
+global convergence and effectively discern optimal solutions within intricate problem
+Algorithms 2025, 18, 354 4 of 40
+spaces. By employing adaptive probabilistic iterative search mechanisms, these algorithms
+exhibit a profound capability to traverse vast and multifaceted search spaces with efficacy.
+Wieczorek et al. (2017) employed the GA search technique to optimize the coefficients
+of the gamma function utilized in the EMS of an electric vehicle hybrid energy storage
+system in real-time. The  indicated that, compared to the rule-based strategy and the
+battery-only system, the strategy incorporating GAs and the strategy with fixed coefficients
+achieved a 40% reduction in the RMS current rate during the New European Driving Cycle
+without exceeding the nominal maximum current rate [37]. Wang et al. (2022) optimized a
+fuzzy-controlled energy storage system for an electric vehicle hybrid energy storage system
+through the application of a GA management strategy. The  demonstrated that the
+energy economy was enhanced by 2.6%, 2.4%, and 3.3% at ambient temperatures of 10 ◦C,
+25 ◦C, and 40 ◦C, respectively [38]. Wang et al. (2023) utilized GAs to optimize the fuzzy
+logic control parameters, including the center of the subordinate function and the width of
+the fuel cell. The  indicated that the equivalent hydrogen consumption was reduced
+by 16.55% when compared to the GA-optimized fuzzy EMS, and by 40.50% when compared
+to the conventional fuzzy EMS. This significantly improved the total fuel economy of the
+fuel cell vehicle [39]. Mazouzi et al. (2024) optimized the fuzzy logic EMS parameters of the
+fuel cell HEV using GA. The simulation  validated the effectiveness of the proposed
+strategy, which involved a four-stage optimization process, including the adjustment of the
+affiliation function. This led to a substantial improvement in the fitness function, with fuel
+utilization increased by 28.5% and inefficient operation reduced by 13%, compared to the
+original EMS and thermostat strategy [40].
+Furthermore, hybrid genetic algorithms (HGAs) demonstrate superior performance in
+addressing multi-objective, nonlinear optimization problems. This is primarily attributed
+to their enhanced time efficiency, which stems from the utilization of particle swarms.
+These swarms mitigate the computationally intensive task of generating and refining candi-
+date solution populations, thereby diminishing the likelihood of premature convergence.
+Additionally, HGAs incorporating a population intelligence mechanism or local search
+strategy effectively mitigate the limitations associated with local optima and premature
+convergence. This hybrid optimization strategy not only expedites convergence but also
+yields a more robust solution. For instance, Tinós et al. (2018) introduced a hybrid genetic
+algorithm leveraging NKCV2 and PX to achieve efficient clustering with O(N) complexity.
+Experimental  indicate an 18.6% improvement in clustering purity compared to
+traditional genetic algorithms, a 41% enhancement in efficiency relative to DBSCAN, and a
+one-third reduction in parameter sensitivity compared to DP . This algorithm innovatively
+addresses challenges such as clustering arbitrary shapes, automatically determining cluster
+counts, and ensuring noise robustness. Theoretical validation of the local search strategy
+reveals a 37% acceleration in convergence, offering a novel approach for clustering complex
+data [41]. Akopov et al. (2025) proposed a multi-intelligence hybrid genetic algorithm
+(MA-HCAGA) that innovatively combines binary-coded genetic operators, bi-objective
+discrete particle swarm optimization, and fuzzy clustering techniques. The algorithm
+effectively addresses the bi-objective optimization challenge of maximizing vehicle flow
+and minimizing network complexity in reconfigurable multi-layer road networks. This is
+achieved by orchestrating intelligence interactions through finite state machines. Experi-
+mental findings demonstrate that the method selects the optimal topology along the Pareto
+front and substantially enhances road network capacity [42].
+Previous research has demonstrated that the global search capability of GAs facilitates
+the development of an efficient methodology through the identification of optimal solutions
+within a complex parameter space for energy management. Furthermore, the algorithm
+exhibits particular suitability for addressing multi-objective optimization problems. The
+Algorithms 2025, 18, 354 5 of 40
+algorithm simultaneously takes into account multiple performance metrics, such as power,
+fuel economy, and emission performance, enabling it to achieve multi-objective optimiza-
+tion. This comprehensive optimization capability not only enhances the robustness of
+energy management systems for hybrid vehicles, but also offers promising applications for
+improving energy efficiency and vehicle performance.
+This paper presents a novel review that focuses on the following aspects:
+1. A comprehensive review and analysis of the classification of hybrid vehicles and their
+associated EMSs. This section presents the structural features, operating principles,
+and performance advantages and disadvantages of each type of hybrid vehicle, based
+on their classification. This provides readers with a clear understanding of the basic
+classification of hybrid vehicles.
+2. The paper will delve into the classification and application of EMSs. The EMS is
+the cornerstone of hybrid vehicle technology, determining the power performance,
+fuel economy, and emission levels of the vehicle. This paper compiles and examines
+the main categories of contemporary energy management technologies, including
+rule-based and optimization-based approaches. Furthermore, the paper presents the
+advantages, disadvantages, and applications of these different approaches.
+3. The paper focuses specifically on the optimization effectiveness of GA-based EMSs.
+As a review, the paper provides an overview of the potential and current status of
+GA applications in optimization, offering readers a comprehensive perspective on the
+research dynamics and trends in the field. The objective of this paper is to provide
+readers with a comprehensive understanding of the classification  and energy
+management techniques of hybrid vehicles, while also serving as a reference and
+inspiration for further research and applications in related fields.

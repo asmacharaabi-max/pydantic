@@ -1,0 +1,39 @@
+[
+    {
+        "title": "A Review of Hybrid Vehicles Classification and Their Energy Management Strategies: An Exploration of the Advantages of Genetic Algorithms",
+        "author": "Yuede Pan, Kaifeng Zhong, Yubao Xie, Mingzhang Pan, Wei Guan, Li Li, Changye Liu, Xingjia Man, Zhiqing Zhang, Mantian Li",
+        "publication_date": "2025-06-06",
+        "keywords": [
+            "hybrid electric vehicles",
+            "hybrid vehicles classification",
+            "energy management strategies",
+            "genetic algorithms"
+        ],
+        "document_type": "research paper"
+    },
+    {
+        "title": "A Novel Two Stage Controller for a DC-DC Boost Converter to Harvest Maximum Energy from the PV Power Generation",
+        "author": "Asma Charaabi, Oscar Barambones, Abdelaziz Zaidi, Nadia Zanzouri",
+        "publication_date": "2020-04-14",
+        "keywords": [
+            "non linear sliding mode",
+            "DC-DC boost converter",
+            "two-stage MPPT",
+            "PV power plant",
+            "MPPT"
+        ],
+        "document_type": "research paper"
+    },
+    {
+        "title": "Climate Change and Agriculture",
+        "author": "John Smith",
+        "publication_date": "2024-09-15",
+        "keywords": [
+            "climate change",
+            "agriculture",
+            "sustainability",
+            "farming"
+        ],
+        "document_type": "web article"
+    }
+]
